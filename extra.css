@@ -1,0 +1,58 @@
+/* Acréscimos. As cores originais (style.css) não foram alteradas. */
+[hidden]{display:none!important}
+a{color:#a84d72}
+.marquee{overflow:hidden;white-space:nowrap;background:#fff0f6;border-bottom:1px dashed var(--line);font-size:11px;color:#c04f7a;padding:3px 0}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.twinkle{animation:twinkle 2.4s steps(3) infinite alternate}@keyframes twinkle{to{opacity:.4}}
+.masthead h1{cursor:default}
+canvas.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block;max-width:100%}
+.avatar{overflow:hidden}.avatar canvas{width:60px;height:60px}
+.photo{height:auto;padding:4px;font:inherit;color:var(--ink);border-radius:0;display:flex;flex-direction:column;gap:3px}
+.photo:hover{color:var(--ink);background:#f8d7e5}.photo canvas{width:100%;aspect-ratio:4/3;height:auto}
+.big-photo canvas{width:100%;max-width:480px;margin:auto;border:4px double #d887aa}
+.side-link{position:relative}.side-link.now{background:#ffe1ed;font-weight:900}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}.cal th,.cal td{border:1px dotted #e5a5be;padding:0;height:34px}
+.cal button{width:100%;height:100%;border:0;border-radius:0;background:transparent;padding:2px}.cal button:hover{background:#f8d7e5;color:#a83d69}
+.cal .heart{background:#ffe1ed;font-weight:900;color:#c34e7d}.cal .x{color:#9e1e3e;font-weight:900}
+input,textarea{font:inherit;width:100%;border:1px solid #d88cab;background:#fff;color:var(--ink);padding:7px;border-radius:4px}
+textarea{min-height:90px;resize:vertical}
+form{display:grid;gap:7px}label{font-size:12px;font-weight:700}
+.lock{display:flex;gap:6px}.lock input{flex:1;min-width:0;letter-spacing:6px;text-align:center;font-family:monospace;font-size:18px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a83d69;outline-offset:2px}
+.stamp{display:inline-block;width:11px;height:11px;border:0;padding:0;background:transparent;color:#e9a8c3;font-size:11px;line-height:11px}
+.stamp:hover{background:transparent;color:#a83d69}
+.roster{columns:3;font:12px monospace;padding:0;list-style:none}
+.log{width:100%;border-collapse:collapse;font-size:12px}.log td{border:1px dotted #d98cac;padding:5px;vertical-align:top}
+.strike{text-decoration:line-through;text-decoration-color:#9e1e3e;text-decoration-thickness:2px}
+.choices{display:grid;gap:6px}.choices button{text-align:left;padding:8px}
+.school .card h2,.school-head{font-family:'DotGothic16',monospace}
+#overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#000d;padding:14px}
+#overlay .box{background:#fffafd;border:4px double #d887aa;max-width:440px;width:100%;padding:18px;max-height:90vh;overflow:auto}
+#overlay.scare{background:#000;pointer-events:none}#overlay.scare canvas{height:80vh;width:auto;background:#863653}
+body.p3 .big-photo canvas{background:#863653}
+.help{border:1px solid #d88cab;background:#fff0f6;padding:10px;font-size:13px;line-height:1.7}
+
+/* ── Fase 1: pequenas falhas ── */
+body.p1 .masthead h1{animation:slip 9s infinite}
+@keyframes slip{0%,96%,100%{transform:none}97%{transform:translateX(3px) skewX(6deg)}98%{transform:translateX(-2px)}}
+/* ── Fase 2: corrompido ── */
+body.p2 .browser{filter:saturate(.7)}
+body.p2 .card:nth-of-type(2n){transform:rotate(-.6deg)}
+body.p2 .panel-title{letter-spacing:2px;border-bottom:2px solid #9e1e3e}
+body.p2 .welcome-strip{color:#9e1e3e}
+/* ── Fase 3: preto e vermelho ── */
+body.p3{background:#000;color:#e0294f;font-family:'DotGothic16',monospace}
+body.p3 :is(.browser,.browser-top,.masthead,.marquee,.toolbar,main,.content,.panel,.panel-title,.card,.welcome-strip,footer,.diary-entry,.link-tile,button,input,textarea,.help,#overlay .box,.hero-note,.photo){background:#000;color:#e0294f;border-color:#9e1e3e;box-shadow:none;text-shadow:none}
+body.p3 :is(h1,h2,h1 span,a,.date,.muted,.odd,.guest b,small,strong,.sparkle,.nav-note,.traffic){color:#e0294f;text-shadow:none}
+body.p3 button:hover,body.p3 button.active,body.p3 .panel a:hover{background:#9e1e3e;color:#000}
+body.p3 .browser{border-style:solid;border-width:1px}
+body.p3 main{grid-template-columns:1fr}body.p3 .sidebar{flex-direction:row;flex-wrap:wrap;order:2}body.p3 .sidebar>*{flex:1;min-width:150px}
+body.p3 .footer-stamp{visibility:hidden}
+
+@media(max-width:650px){.sidebar .wide{grid-column:1/-1}.roster{columns:2}body.p3 .sidebar{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.marquee span{padding-left:8px}}
+
+.avatar{position:relative}.avatar .profile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+.drawing-post{display:block;width:min(100%,320px);margin:10px auto;border:2px dotted #e8a8c2;background:#fff}

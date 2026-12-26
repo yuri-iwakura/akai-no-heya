@@ -1,21 +1,25 @@
-# PLEASE GIVE ME A RED PEN...
-Prototype jogável — Capítulo 01: a homepage de Mizuki.
+# PLEASE GIVE ME A RED PEN... (赤いペンをください)
 
-## Como testar
-Abra `index.html` no navegador. Não precisa instalar nada nem usar servidor.
+Jogo de terror psicológico em formato de homepage japonesa de 2003. Jogável do começo ao fim.
 
-## Como publicar no GitHub Pages
-1. Crie um repositório público no GitHub.
-2. Envie `index.html`, `style.css` e `script.js` para a raiz do repositório.
-3. Abra Settings → Pages.
-4. Em Build and deployment, escolha Deploy from a branch.
-5. Selecione `main` e `/(root)`, depois Save.
+## Testar e publicar
+Abra `index.html` no navegador. Para publicar, envie **todos os arquivos** para a raiz do repositório e ative
+Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
-## O que já funciona
-- Interface em português, inglês e japonês.
-- Navegação entre Home, Diário, Galeria, Guestbook e Links.
-- Segredos clicáveis, mensagens estranhas e pequenas anomalias.
-- Layout responsivo para desktop e celular.
+## Arquivos
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | moldura do site |
+| `style.css` | o CSS original, **sem nenhuma alteração** |
+| `extra.css` | elementos novos e as fases visuais |
+| `core.js` | salvamento, idiomas, senhas, nome provisório da entidade |
+| `pages.js` | textos e páginas (`L('pt','en','ja')`) |
+| `script.js` | navegação, puzzles, finais, familiaridade |
+| `art.js` | arte pixel desenhada por código |
+| `audio.js` | três músicas chiptune originais |
+| `docs/BIBLIA.md` | história e **solução completa (spoilers)**. Não envie ao repositório público se quiser guardar segredo |
 
-## Observações
-Esta é a primeira versão do Capítulo 01. As entradas do guestbook são fictícias e os visuais da galeria são placeholders. O projeto não coleta nem envia dados.
+## Como trocar coisas
+- **Senhas e nome da entidade:** `CFG`, em `core.js`. Se mudar uma senha, mude também as pistas e dicas em `pages.js`.
+- **Seus GIFs:** substitua `Art.canvas(...)` por `<img src="gifs/nome.gif" alt="...">`.
+- **Recomeçar:** "sobre / ajuda" no rodapé → Apagar meu progresso.

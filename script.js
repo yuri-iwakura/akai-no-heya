@@ -1,27 +1,102 @@
-const translations={
-pt:{profile:"♡ PERFIL ♡",profile_blurb:"Gosto de desenhar, ouvir música e colecionar adesivos!",menu:"☆ MENU ☆",home:"INÍCIO",diary:"MEU DIÁRIO",gallery:"GALERIA",guestbook:"LIVRO DE VISITAS",links:"LINKS",notice:"Atualizado em 14/08/2003",new:"★ NOVO! ★",welcome:"BEM-VINDO!!"},
-en:{profile:"♡ PROFILE ♡",profile_blurb:"I like drawing, listening to music and collecting stickers!",menu:"☆ MENU ☆",home:"HOME",diary:"MY DIARY",gallery:"GALLERY",guestbook:"GUESTBOOK",links:"LINKS",notice:"Updated 08/14/2003",new:"★ NEW! ★",welcome:"WELCOME!!"},
-ja:{profile:"♡ プロフィール ♡",profile_blurb:"絵を描くことと音楽とシールが大好き！",menu:"☆ メニュー ☆",home:"ホーム",diary:"日記",gallery:"ギャラリー",guestbook:"掲示板",links:"リンク",notice:"更新日 2003/08/14",new:"★ 更新！ ★",welcome:"ようこそ!!"}
-};
-let lang='pt', clicks=0, diaryOpened=0, foundClue=false;
-const content=document.getElementById('page-content'), toast=document.getElementById('toast');
-function say(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)}
-function t(k){return translations[lang][k]||k}
-function setLang(l){lang=l;document.documentElement.lang=l==='pt'?'pt-BR':l==='ja'?'ja':'en';document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));document.getElementById('welcome').textContent=t('welcome');document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));render(location.hash.slice(1)||'home')}
-const pages={
-home(){return `<div class="hero-note"><div class="big">☆ こんにちは! ☆</div><b>${lang==='pt'?'Oi! Eu sou a Mizuki!':lang==='ja'?'こんにちは！みずきです！':"Hi! I'm Mizuki!"}</b><p>${lang==='pt'?'Obrigada por visitar minha homepage! Espero que goste daqui ♡':'Thank you for visiting my homepage! I hope you like it ♡'}</p><span>｡･:*:･ﾟ★,｡･:*:･ﾟ☆</span></div>
-<div class="card"><h2>♡ ${lang==='pt'?'O que há de novo?':lang==='ja'?'お知らせ':'What's new?'} ♡</h2><p>${lang==='pt'?'14/08/2003 — Atualizei minha galeria! Também coloquei uma página nova.':'08/14/2003 — Updated my gallery! I also added a new page.'}</p><p class="muted">${lang==='pt'?'Não esqueça de assinar o livro de visitas!':'Please sign my guestbook!'}</p></div>
-<div class="card"><h2>☆ ${lang==='pt'?'Explore!':'Explore!'} ☆</h2><div class="link-grid"><a class="link-tile" data-page="diary">📖<br>${t('diary')}</a><a class="link-tile" data-page="gallery">🌷<br>${t('gallery')}</a><a class="link-tile" data-page="guestbook">✉️<br>${t('guestbook')}</a><a class="link-tile" data-page="links">🔗<br>${t('links')}</a></div></div>
-<div class="card"><h2>♡ ${lang==='pt'?'Uma mensagem':'A little message'} ♡</h2><p>${lang==='pt'?'Se você encontrar algum erro no site, me avise! Ah, e... alguém sabe onde posso comprar uma caneta vermelha?':'If you find any errors, tell me! Oh, and... does anyone know where I can buy a red pen?'}</p><p class="muted">— Mizuki</p></div>`},
-diary(){diaryOpened++;return `<div class="card"><h2>♡ MY DIARY ♡</h2><div class="diary-entry"><div class="date">2003.08.14 / THURSDAY</div><p>${lang==='pt'?'Hoje a Natsumi não veio à escola. A professora disse que não existe nenhuma aluna com esse nome. Todo mundo riu de mim.':'Natsumi was absent today. The teacher said there is no student by that name. Everyone laughed at me.'}</p></div><div class="diary-entry"><div class="date">2003.08.12 / TUESDAY</div><p>${lang==='pt'?'Encontrei uma caneta vermelha na minha carteira. Não é minha. A tampa estava escrita com meu nome.':'I found a red pen in my desk. It is not mine. My name was written on the cap.'}</p></div><div class="diary-entry"><div class="date">2003.08.?? / ???</div><p>${lang==='pt'?'A professora pediu para eu corrigir a lista. Mas todos os nomes já estavam certos.':'The teacher asked me to correct the list. But all the names were already correct.'}</p></div><p class="muted">${lang==='pt'?'Algumas linhas parecem ter sido apagadas...':'Some lines seem to have been erased...'}</p><p> <span class="secret" id="secret-text">please give me a red pen</span></p></div>`},
-gallery(){return `<div class="card"><h2>☆ GALLERY ☆</h2><p>${lang==='pt'?'Minhas fotos favoritas! Clique para ampliar.':'My favorite photos! Click to inspect.'}</p><div class="photo-grid"><div class="photo" data-photo="🌸">🌸<small>summer.jpg</small></div><div class="photo" data-photo="🎀">🎀<small>me_and_n.jpg</small></div><div class="photo" data-photo="🏫">🏫<small>school.jpg</small></div><div class="photo" data-photo="🐈">🐈<small>momo.jpg</small></div><div class="photo" data-photo="🌷">🌷<small>garden.jpg</small></div><div class="photo" data-photo="▧">▧<small>untitled.jpg</small></div></div><p class="muted">${lang==='pt'?'Dica: nem todas as fotos foram tiradas por Mizuki.':'Hint: not every photo was taken by Mizuki.'}</p></div>`},
-guestbook(){return `<div class="card"><h2>✉ GUESTBOOK ✉</h2><p>${lang==='pt'?'Deixe uma mensagem! (Apenas mensagens fictícias nesta versão.)':'Leave a message! (Sample entries in this prototype.)'}</p><div class="guest"><b>yuki_★</b><p>かわいいサイトですね！♡</p><small>2003.08.13</small></div><div class="guest"><b>momo88</b><p>Hi Mizuki!! update soon!!</p><small>2003.08.14</small></div><div class="guest"><b> K.</b><p class="odd">${lang==='pt'?'Você ainda está contando as carteiras?':'Are you still counting the desks?'}</p><small>2003.08.14</small></div><div class="guest"><b>guest</b><p class="odd">${lang==='pt'?'Não existe uma sala 校舎の裏.':'There is no room behind the school building.'}</p><small>????.??.??</small></div></div>`},
-links(){return `<div class="card"><h2>☆ MY FAVORITE LINKS ☆</h2><p>♡ Kawaii Station　♡ Momo's Diary　♡ Natsumi's page</p><p class="muted">${lang==='pt'?'O link de Natsumi não abre.':'Natsumi’s link does not open.'}</p><button id="broken-link">NATSUMI'S HOMEPAGE ↗</button><p class="hidden-link" id="tiny-secret">/secret/akai.html</p></div>`}
-};
-function render(page){if(!pages[page])page='home';document.getElementById('address').textContent='http://mizuki-room.ne.jp/'+(page==='home'?'index.html':page+'.html');content.innerHTML=pages[page]();content.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.page)));const secret=document.getElementById('secret-text');if(secret)secret.addEventListener('click',()=>{foundClue=true;say(lang==='pt'?'Você encontrou uma frase escrita por cima da tinta.':'You found words beneath the ink.');secret.textContent='赤いペンをください';secret.classList.add('odd')});content.querySelectorAll('[data-photo]').forEach(p=>p.addEventListener('click',()=>{clicks++;if(p.dataset.photo==='▧'||clicks>=5){p.textContent='👤';p.classList.add('glitch');say(lang==='pt'?'Há alguém atrás de Mizuki.':'Someone is standing behind Mizuki.')}else say(p.dataset.photo+' — '+(lang==='pt'?'Uma lembrança de 2003.':'A memory from 2003.'))}));const broken=document.getElementById('broken-link');if(broken)broken.addEventListener('click',()=>{say('404 — PAGE NOT FOUND');document.querySelector('.browser').classList.add('glitch');setTimeout(()=>document.querySelector('.browser').classList.remove('glitch'),700)});}
-function go(p){history.pushState(null,'','#'+p);render(p)}
-document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.page)));
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-window.addEventListener('hashchange',()=>render(location.hash.slice(1)||'home'));
-document.addEventListener('click',e=>{if(e.target.closest('.masthead h1')){clicks++;if(clicks>=7){say('...');document.querySelector('.masthead h1').textContent='PLEASE GIVE ME A RED PEN...';document.body.classList.add('glitch')}}});
-setLang('pt');render(location.hash.slice(1)||'home');
+/* Navegação, moldura do site e interações. */
+const content=$('#page-content');
+const page=()=>{const p=location.hash.slice(1);return PAGES[p]?p:'home'};
+
+function chrome(){
+  const p=phase(),cur=page();
+  document.documentElement.lang={pt:'pt-BR',en:'en',ja:'ja'}[S.lang];
+  document.body.className=p?'p'+p:'';
+  const menu=[['home',L('INÍCIO','HOME','ホーム')],['profile',L('PERFIL','PROFILE','プロフィール')],['diary',L('DIÁRIO','DIARY','日記')],['guestbook',L('VISITAS','GUESTBOOK','掲示板')],['calendar',L('CALENDÁRIO','CALENDAR','カレンダー')],['music',L('MÚSICA','MUSIC','おんがく')],['links',L('LINKS','LINKS','リンク')],['notebook',L('CADERNO','NOTEBOOK','ノート')]];
+  if(S.chapter>=3&&!S.ending)menu.push(['red','赤い部屋']);
+  $('#sidebar').innerHTML=`<section class="panel profile-mini"><div class="panel-title">♡ PROFILE ♡</div><div class="avatar"><img class="profile-photo" src="mizuki.png" alt="Mizuki Arai" onerror="this.remove()">${Art.canvas('avatar',p)}</div><strong>${p===3?'██████':'Mizuki Arai'}</strong><small>中学2年生 · 14 y.o.</small></section>
+  <nav class="panel"><div class="panel-title">☆ MENU ☆</div>${menu.map(([id,n])=>`<a class="side-link${id===cur?' now':''}" href="#${id}">♡ ${n}</a>`).join('')}</nav>
+  <section class="panel tiny"><div class="panel-title">お知らせ!</div><p>${L('Atualizado em','Updated','更新日')} ${p>=2?'2003/??/??':'2003/08/14'}</p><p class="blink">★ NEW! ★</p></section>`;
+  $('#title').innerHTML=p===3?'PLEASE GIVE ME A RED PEN...':"Mizuki's Little World <span>♡</span>";
+  $('#tagline').textContent=p===3?'赤いペンをください':L('Bem-vindo à minha pequena homepage!','Welcome to my little homepage!','ようこそ！わたしのホームページへ！');
+  $('#welcome').textContent=p===3?'× × ×':'✿　✿　✿　'+L('BEM-VINDO!!','WELCOME!!','ようこそ!!')+'　✿　✿　✿';
+  $('#marquee').textContent=p>=2?L('não é um erro · não é um erro · você lembra dela? ·','it is not a mistake · it is not a mistake · do you remember her? ·','まちがいじゃない・まちがいじゃない・彼女を覚えてる？・'):L('★ Assine o guestbook! ★ Link livre! ★ Hoje está muito calor ★','★ Sign my guestbook! ★ Link free! ★ It is so hot today ★','★ 掲示板に書いてね！★ リンクフリー！★ 今日はあついね ★');
+  $('#visitor-count').textContent='VISITOR No. '+(p===3?'000××':String((p===2?32:420)+S.visits).padStart(5,'0'));
+  $('#address').textContent='http://mizuki-room.ne.jp/'+(cur==='home'?'index':cur)+'.html';
+  $('#about-link').textContent=L('sobre / ajuda','about / help','このサイトについて');
+  $('#music-btn').textContent='♪ '+(Sound.on?'ON':'OFF');$('#music-btn').setAttribute('aria-pressed',Sound.on);
+  $('#corner').textContent=p>=2?'×':'♡';
+  $$('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===S.lang));
+  Art.paint($('#sidebar'));
+}
+function render(){chrome();content.innerHTML=PAGES[page()]();Art.paint(content);if(page()==='dead')shake()}
+function go(p){page()===p?render():location.hash=p}
+
+function scare(){
+  if(!S.scares||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const o=$('#overlay');o.className='scare';o.innerHTML=Art.canvas('entity',3);Art.paint(o);o.hidden=false;
+  Sound.blip(90);setTimeout(()=>{o.hidden=true;o.className=''},650);
+}
+function advance(ch,dest){S.chapter=ch;save();shake();scare();go(dest)}
+function wrong(){shake();say(L('× Errado. Compare as datas.','× Wrong. Compare the dates.','× ちがう。日付をくらべて。'))}
+
+function onLock(id,v){
+  if(v!==CFG['pass'+id[1]])return wrong();
+  if(id==='p1')advance(2,'school');
+  if(id==='p2')advance(3,'red');
+  if(id==='p3')advance(5,'origin');
+}
+function finish(kind){
+  S.ending=kind;S.chapter=5;save();history.replaceState(null,'','#home');render();window.scrollTo(0,0);
+  modal(kind==='remember'
+    ?`<h2>♡ ${L('FINAL: Lembrança','ENDING: Remembrance','エンド：きおく')}</h2><p>${L('Os nomes ficaram. Elas não voltam, mas ninguém mais pode dizer que nunca existiram. Leia o diário.','The names stayed. They don\'t come back, but no one can ever say they didn\'t exist. Read the diary.','名前は残った。ふたりはもどらない。でも「いなかった」とは、もうだれにも言えない。日記を読んで。')}</p><div class="help">${helpText()}</div>`
+    :`<h2>× ${L('FINAL: Tudo certo','ENDING: All correct','エンド：まる')}</h2><p>${L('O site está fofo de novo. Nenhum erro. Nenhuma Natsumi. Nenhuma... quem?','The site is cute again. No errors. No Natsumi. No... who?','サイトはまたかわいくなった。まちがいはない。なつみもいない。…だれ？')}</p><p><button data-act="undo">${L('Não. Eu lembro. (voltar)','No. I remember. (go back)','いや、覚えてる。（もどる）')}</button></p>`);
+}
+function modal(html){const o=$('#overlay');o.className='';o.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}<p><button data-act="close">OK ♡</button></p></div>`;o.hidden=false;o.querySelector('button').focus()}
+function welcomeBox(){
+  modal(`<h2>♡ ${L('Antes de entrar','Before you come in','入る前に')} ♡</h2><p>${L('Esta é uma história de ficção com terror psicológico, sustos pontuais e o tema do suicídio, sem mostrar métodos. Informações de apoio ficam em "sobre / ajuda" no rodapé.','This is a fictional story with psychological horror, occasional scares and the theme of suicide, without showing methods. Support information is under "about / help" in the footer.','これはフィクションです。心理ホラー、ときどきおどかし演出、自死というテーマがあります（方法の描写なし）。相談先はページ下の「このサイトについて」にあります。')}</p><p><button data-act="scares">${L('Sustos','Scares','おどかし')}: ${S.scares?'ON':'OFF'}</button> <button data-mlang="pt">PT</button> <button data-mlang="en">EN</button> <button data-mlang="ja">日本語</button></p>`);
+}
+
+let titleClicks=0;
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a,h1');if(!el)return;const d=el.dataset;
+  if(el.id==='title'&&++titleClicks===7){S.anomaly=true;save();render();shake();say('赤いペンをください')}
+  if(d.lang){S.lang=d.lang;save();render()}
+  if(d.mlang){S.lang=d.mlang;save();render();welcomeBox()}
+  if(el.id==='music-btn'){Sound.toggle();chrome()}
+  if(d.track){Sound.play(+d.track);chrome();if(d.track==='2')sticker('music')}
+  if(d.sticker)sticker(d.sticker);
+  if(d.day){
+    if(d.day==='14'&&(phase()>0||S.ending)){say(L('× O dia em que ela sumiu.','× The day she vanished.','× 彼女が消えた日。'));sticker('cal')}
+    else say(['3','8','11'].includes(d.day)?L('♡ Dia da sorte! Procure essa data no site.','♡ Lucky day! Look for this date around the site.','♡ ラッキーデー！この日付をさがして。'):L('Nada marcado.','Nothing marked.','予定なし。'));
+  }
+  if(d.photo){
+    S.photos++;if(d.photo==='untitled'){S.anomaly=true}save();chrome();
+    const msg=d.photo==='summer'?L('7 girassóis. Eu contei!','7 sunflowers. I counted!','ひまわり7本。数えたよ！'):d.photo==='untitled'?L('Eu não tirei esta foto.','I didn\'t take this photo.','この写真、わたしは撮ってない。'):L('Uma lembrança de 2003.','A memory from 2003.','2003年の思い出。');
+    modal(`<div class="big-photo">${Art.canvas(d.photo,d.photo==='untitled'?Math.max(1,phase()):phase())}</div><p><b>${d.cap}</b></p><p>${msg}</p>`);Art.paint($('#overlay'));
+  }
+  if(d.answer){if(d.ok==='1'){S.quiz++;if(S.quiz===3)S.chapter=Math.max(S.chapter,4);save();say('○');render()}else wrong()}
+  if(d.act==='secret'){S.anomaly=true;save();chrome();el.textContent='赤いペンをください';el.className='odd';say(L('Você encontrou palavras por baixo da tinta.','You found words beneath the ink.','インクの下の言葉を見つけた。'))}
+  if(d.act==='surrender')finish('erase');
+  if(d.act==='undo'){S.ending='';save();$('#overlay').hidden=true;history.replaceState(null,'','#origin');render()}
+  if(d.act==='close'){$('#overlay').hidden=true;if(!S.warned){S.warned=true;save()}}
+  if(d.act==='scares'){S.scares=!S.scares;save();el.textContent=el.textContent.replace(/ON|OFF/,S.scares?'ON':'OFF')}
+  if(d.act==='reset'&&confirm(L('Apagar todo o progresso?','Erase all progress?','データをすべて消しますか？'))){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(x){}location.hash='';location.reload()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.dataset.lock)onLock(f.dataset.lock,f.querySelector('input').value.trim());
+  if(f.dataset.form==='guest'){
+    const n=$('#g-n').value.trim(),m=$('#g-m').value.trim();if(!n||!m)return;
+    S.guest=[...S.guest,{n,m,d:new Date().toISOString().slice(0,10)}].slice(-10);save();render();say(L('Obrigada ♡','Thank you ♡','ありがとう♡'));
+  }
+  if(f.dataset.form==='names'){
+    const ok=(id,list)=>list.includes($(id).value.trim().toLowerCase());
+    if(ok('#n1',['natsumi','なつみ'])&&ok('#n2',['mizuki','mizuki arai','みずき','荒井みずき']))finish('remember');else wrong();
+  }
+});
+document.addEventListener('input',e=>{if(e.target.id==='notes'){S.notes=e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidden&&$('#overlay').className!=='scare')$('#overlay').hidden=true});
+window.addEventListener('hashchange',()=>{$('#overlay').hidden=true;render();window.scrollTo(0,0)});
+let oldTitle=document.title;
+document.addEventListener('visibilitychange',()=>{document.title=document.hidden&&phase()>=2?L('ainda está aí?','still there?','まだそこにいる？'):oldTitle});
+
+/* Familiaridade: conta uma visita por sessão do navegador. */
+let seen=false;try{seen=sessionStorage.getItem(KEY);sessionStorage.setItem(KEY,'1')}catch(e){}
+if(!seen){const now=Date.now();S.gap=S.last?now-S.last:0;S.visits++;S.last=now;save()}
+render();
+if(!S.warned)welcomeBox();

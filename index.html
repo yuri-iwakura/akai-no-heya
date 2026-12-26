@@ -1,57 +1,46 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffe8f1">
-  <title>Mizuki's Little World ♡</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe8f1">
+<title>Mizuki's Little World ♡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14' fill='%23c34e7d'>♡</text></svg>">
 </head>
 <body>
-  <div class="browser">
-    <div class="browser-top"><span class="traffic">● ● ●</span><span id="address">http://mizuki-room.ne.jp/index.html</span><span>♡</span></div>
-    <header class="masthead">
-      <div class="sparkle">✧･ﾟ: *✧･ﾟ:*　</div>
-      <h1>Mizuki's Little World <span>♡</span></h1>
-      <p id="tagline">ようこそ！ Welcome to my little homepage!</p>
-      <div class="sparkle">*:･ﾟ✧*:･ﾟ✧　☆　✧･ﾟ:*</div>
-    </header>
-    <nav class="toolbar" aria-label="Language">
-      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button>
-      <span class="nav-note" id="visitor-count">VISITOR No. 00421</span>
-    </nav>
-    <main>
-      <aside class="sidebar">
-        <section class="panel profile-mini">
-          <div class="panel-title" data-i18n="profile">♡ PROFILE ♡</div>
-          <div class="avatar">み</div>
-          <strong>Mizuki Arai</strong>
-          <small>中学 2年生 · 14 y.o.</small>
-          <p data-i18n="profile_blurb">Gosto de desenhar, ouvir música e colecionar adesivos!</p>
-        </section>
-        <section class="panel">
-          <div class="panel-title" data-i18n="menu">☆ MENU ☆</div>
-          <a href="#home" data-page="home">♡ <span data-i18n="home">HOME</span></a>
-          <a href="#diary" data-page="diary">♡ <span data-i18n="diary">MY DIARY</span></a>
-          <a href="#gallery" data-page="gallery">♡ <span data-i18n="gallery">GALLERY</span></a>
-          <a href="#guestbook" data-page="guestbook">♡ <span data-i18n="guestbook">GUESTBOOK</span></a>
-          <a href="#links" data-page="links">♡ <span data-i18n="links">LINKS</span></a>
-        </section>
-        <section class="panel tiny">
-          <div class="panel-title">お知らせ!</div>
-          <p data-i18n="notice">Atualizado em 14/08/2003</p>
-          <p class="blink" data-i18n="new">★ NOVO! ★</p>
-        </section>
-      </aside>
-      <section class="content">
-        <div class="welcome-strip">✿　✿　✿　 <span id="welcome">WELCOME!!</span>　✿　✿　✿</div>
-        <div id="page-content" aria-live="polite"></div>
-        <div class="footer-stamp">♡ Thank you for visiting! ♡<br><small>Best viewed at 800 × 600 · Since 2003</small></div>
-      </section>
-    </main>
-    <footer>© 2003 Mizuki's Homepage · 無断転載禁止</footer>
-  </div>
-  <div id="toast" role="status"></div>
-  <script src="script.js"></script>
+<div class="browser">
+  <div class="browser-top"><span class="traffic">● ● ●</span><span id="address">http://mizuki-room.ne.jp/index.html</span><span id="corner">♡</span></div>
+  <header class="masthead">
+    <div class="sparkle twinkle">✧･ﾟ: *✧･ﾟ:*</div>
+    <h1 id="title">Mizuki's Little World <span>♡</span></h1>
+    <p id="tagline"></p>
+    <div class="sparkle twinkle">*:･ﾟ✧*:･ﾟ✧　☆　✧･ﾟ:*</div>
+  </header>
+  <div class="marquee" aria-hidden="true"><span id="marquee"></span></div>
+  <nav class="toolbar" aria-label="Language">
+    <button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+    <button id="music-btn" aria-pressed="false">♪ OFF</button>
+    <span class="nav-note" id="visitor-count"></span>
+  </nav>
+  <main>
+    <aside class="sidebar" id="sidebar"></aside>
+    <section class="content">
+      <div class="welcome-strip" id="welcome"></div>
+      <div id="page-content" aria-live="polite"></div>
+      <div class="footer-stamp">♡ Thank you for visiting! ♡<br><small>Best viewed at 800 × 600 · Since 2003</small></div>
+    </section>
+  </main>
+  <footer>© 2003 Mizuki's Homepage · 無断転載禁止 · <a href="#about" id="about-link"></a></footer>
+</div>
+<div id="toast" role="status"></div>
+<div id="overlay" hidden></div>
+<noscript><p style="text-align:center">JavaScript ♡</p></noscript>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="pages.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
